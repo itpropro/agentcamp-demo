@@ -26,34 +26,30 @@ const statusMap: Record<DemoWorkflowNodeData['status'], { className: string; lab
 
 <template>
   <div
-    class="min-w-60 rounded-[1.35rem] border border-white/12 bg-slate-950/95 p-4 text-white shadow-[0_18px_45px_-28px_rgba(8,15,35,0.95)] dark:bg-slate-950/90"
+    class="min-w-44 max-w-56 rounded-xl border border-white/12 bg-slate-950/95 px-3.5 py-3 text-white shadow-[0_18px_45px_-28px_rgba(8,15,35,0.95)] dark:bg-slate-950/90"
   >
     <Handle type="target" :position="Position.Left" />
 
-    <div class="flex items-start justify-between gap-4">
-      <div>
-        <p class="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-copper-200/80">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <p class="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-copper-200/80">
           {{ props.data.phase }}
         </p>
-        <h3 class="mt-2 text-sm font-semibold tracking-wide">
+        <h3 class="mt-1.5 text-sm font-semibold leading-tight tracking-wide">
           {{ props.data.label }}
         </h3>
       </div>
 
       <span
-        class="rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em]"
+        class="shrink-0 rounded-full border px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em]"
         :class="statusMap[props.data.status].className"
       >
         {{ statusMap[props.data.status].label }}
       </span>
     </div>
 
-    <p class="mt-3 text-xs leading-5 text-slate-300">
-      {{ props.data.detail }}
-    </p>
-
     <div
-      class="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-slate-400"
+      class="mt-2.5 flex items-center justify-between gap-3 border-t border-white/10 pt-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-slate-400"
     >
       <span>{{ props.data.owner }}</span>
       <span>{{ props.data.system }}</span>

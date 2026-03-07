@@ -48,7 +48,7 @@ const scenarioButtons = computed(() =>
 </script>
 
 <template>
-  <div class="min-h-screen">
+  <div class="h-dvh">
     <UDashboardGroup :default-size="18" persistent storage="local" storage-key="agentcamp-shell">
       <UDashboardSidebar
         collapsible
@@ -56,34 +56,18 @@ const scenarioButtons = computed(() =>
         :default-size="18"
         :max-size="22"
         :min-size="15"
+        :ui="{ header: 'h-auto py-3' }"
         class="border-r border-white/10 bg-white/28 backdrop-blur-2xl dark:bg-slate-950/45"
       >
         <template #header="{ collapsed }">
-          <div class="max-h-[45vh] space-y-3 overflow-y-auto">
-            <div class="flex items-start gap-3">
-              <AppLogo class="shrink-0" />
+          <div class="flex items-start gap-3">
+            <AppLogo class="shrink-0" />
 
-              <div v-if="!collapsed" class="min-w-0">
-                <p class="section-kicker">AgentCamp Hamburg</p>
-                <h1 class="mt-1.5 font-heading text-lg font-bold tracking-tight text-default">Demo Console</h1>
-                <p class="mt-1 text-sm leading-5 text-muted">
-                  Global AI Bootcamp 2026 &mdash; agent orchestration live on stage.
-                </p>
-              </div>
-            </div>
-
-            <div v-if="!collapsed" class="surface-panel rounded-[1.35rem] p-3">
-              <div class="flex items-center justify-between gap-3">
-                <p class="section-kicker">Stage mode</p>
-                <span class="status-orb" />
-              </div>
-
-              <p class="mt-2 text-sm font-medium text-default">
-                {{ runtimeConfig.public.appStage }}
-              </p>
-              <p class="mt-1 text-xs leading-5 text-muted">
-                {{ provider.label }} keeps the demo deterministic while the live provider seam stays
-                ready.
+            <div v-if="!collapsed" class="min-w-0">
+              <p class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-copper-400">AgentCamp Hamburg</p>
+              <h1 class="mt-1.5 font-heading text-lg font-bold tracking-tight text-default">Demo Console</h1>
+              <p class="mt-1 text-xs leading-4 text-muted">
+                Global AI Bootcamp 2026
               </p>
             </div>
           </div>
@@ -98,25 +82,31 @@ const scenarioButtons = computed(() =>
             :items="items"
             class="data-[orientation=vertical]:w-full"
           />
-        </template>
 
-        <template #footer="{ collapsed }">
-          <div v-if="collapsed" class="flex justify-center">
+          <div v-if="collapsed" class="mt-4 flex justify-center">
             <UBadge color="success" variant="soft"> {{ provider.mode }} </UBadge>
           </div>
 
-          <div v-else class="surface-panel rounded-[1.35rem] p-4">
-            <p class="section-kicker">Selected scenario</p>
-            <p class="mt-3 text-sm font-medium text-default">{{ scenario.label }}</p>
-            <p class="mt-2 text-sm leading-6 text-muted">
-              {{ scenario.ownerTeam }} owns this flow. Runtime details stay available through the
-              Nitro API route.
-            </p>
+          <div v-else class="mt-4 space-y-3">
+            <div class="surface-panel rounded-[1.35rem] p-3">
+              <div class="flex items-center justify-between gap-3">
+                <p class="section-kicker">Stage mode</p>
+                <span class="status-orb" />
+              </div>
+              <p class="mt-2 text-sm font-medium text-default">
+                {{ runtimeConfig.public.appStage }}
+              </p>
+            </div>
+
+            <div class="surface-panel rounded-[1.35rem] p-3">
+              <p class="section-kicker">Scenario</p>
+              <p class="mt-2 text-sm font-medium text-default">{{ scenario.label }}</p>
+            </div>
           </div>
         </template>
       </UDashboardSidebar>
 
-      <UDashboardPanel>
+      <UDashboardPanel :ui="{ root: 'overflow-y-auto' }">
         <template #header>
           <UDashboardNavbar
             :icon="currentSection.icon"
@@ -161,8 +151,8 @@ const scenarioButtons = computed(() =>
           </UDashboardToolbar>
         </template>
 
-        <div class="px-4 py-6 sm:px-6 lg:px-8">
-          <div class="mx-auto w-full max-w-7xl">
+        <div class="px-4 py-6 sm:px-6">
+          <div class="w-full">
             <div
               class="mb-8 grid gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(20rem,.8fr)] xl:items-end"
             >
@@ -183,11 +173,8 @@ const scenarioButtons = computed(() =>
                 <h2
                   class="mt-4 max-w-4xl font-heading text-4xl font-bold tracking-[-0.045em] text-balance text-default sm:text-5xl"
                 >
-                  {{ currentSection.headline }}
+                  {{ scenario.label }}
                 </h2>
-                <p class="mt-4 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-                  {{ currentSection.description }}
-                </p>
               </div>
 
               <div class="grid gap-4 sm:grid-cols-2">
@@ -199,9 +186,6 @@ const scenarioButtons = computed(() =>
                   <p class="section-kicker">{{ metric.label }}</p>
                   <p class="mt-3 text-2xl font-semibold tracking-tight text-default">
                     {{ metric.value }}
-                  </p>
-                  <p class="mt-2 text-sm leading-6 text-muted">
-                    {{ metric.trend }}
                   </p>
                 </div>
               </div>

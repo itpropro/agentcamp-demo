@@ -7,7 +7,7 @@ const toolRequestSchema = z.object({
   requestId: z.string().optional(),
 })
 
-interface ScenarioAgentDefinition {
+export interface ScenarioAgentDefinition {
   id: string
   name: string
   role: string
@@ -226,46 +226,64 @@ export function getScenarioAgentBlueprints(scenarioKey: string): DemoAgentBluepr
   }))
 }
 
-export function createScenarioAgentRuntime(scenarioKey: string): {
+export function createScenarioAgentRuntime(
+  scenarioKey: string,
+  model?: string,
+): {
   blueprints: DemoAgentBlueprint[]
   rootAgent: Agent
   specialists: Agent[]
+  definitionMap: Map<string, ScenarioAgentDefinition>
 } {
   const definitions = assertScenarioDefinitions(scenarioKey)
-  const [rootDefinition, ...specialistDefinitions] = definitions
 
-  if (rootDefinition === undefined) {
-    throw new Error(`Scenario ${scenarioKey} has no root agent definition.`)
+  if (definitions.length === 0) {
+    throw new Error(`Scenario ${scenarioKey} has no agent definitions.`)
   }
 
-  const specialists = specialistDefinitions.map((definition) => {
-    return new Agent({
-      name: definition.name,
-      instructions: definition.instructions,
-      tools: definition.tools.map(createDemoTool),
+  const defById = new Map(definitions.map((d) => [d.id, d]))
+  const agentById = new Map<string, Agent>()
+
+  const sorted: ScenarioAgentDefinition[] = []
+  const visited = new Set<string>()
+
+  function visit(id: string): void {
+    if (visited.has(id)) return
+    visited.add(id)
+    const def = defById.get(id)
+    if (!def) return
+    for (const handoffId of def.handoffs) {
+      visit(handoffId)
+    }
+    sorted.push(def)
+  }
+
+  for (const def of definitions) {
+    visit(def.id)
+  }
+
+  for (const def of sorted) {
+    const handoffs = def.handoffs
+      .map((id) => agentById.get(id))
+      .filter((a): a is Agent => a !== undefined)
+
+    const agent = new Agent({
+      name: def.name,
+      instructions: def.instructions,
+      tools: def.tools.map(createDemoTool),
+      handoffs,
+      ...(model ? { model } : {}),
     })
-  })
+    agentById.set(def.id, agent)
+  }
 
-  const specialistsById = new Map(
-    specialistDefinitions.map((definition, index) => [definition.id, specialists[index]]),
-  )
-
-  const rootAgent = Agent.create({
-    name: rootDefinition.name,
-    instructions: rootDefinition.instructions,
-    handoffs: rootDefinition.handoffs.map((handoffId) => {
-      const specialist = specialistsById.get(handoffId)
-      if (specialist === undefined) {
-        throw new Error(`Scenario ${scenarioKey} is missing handoff target ${handoffId}.`)
-      }
-
-      return specialist
-    }),
-  })
+  const rootAgent = agentById.get(definitions[0]!.id)!
+  const specialists = definitions.slice(1).map((d) => agentById.get(d.id)!)
 
   return {
     blueprints: getScenarioAgentBlueprints(scenarioKey),
     rootAgent,
     specialists,
+    definitionMap: defById,
   }
 }

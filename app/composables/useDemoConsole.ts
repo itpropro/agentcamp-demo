@@ -169,10 +169,14 @@ export function useDemoConsole(): UseDemoConsoleState {
     data: scenarioDetail,
     asyncStatus: scenarioStatus,
     refresh: refreshScenario,
-  } = useQuery(() => ({
-    ...demoScenarioQuery(selectedScenarioKey.value, requestFetch),
-    initialData: () => scenarioBootstrap.value,
-  }))
+  } = useQuery(() => {
+    const key = selectedScenarioKey.value
+    return {
+      ...demoScenarioQuery(key, requestFetch),
+      initialData: () =>
+        scenarioBootstrap.value?.scenario.key === key ? scenarioBootstrap.value : undefined,
+    }
+  })
 
   onServerPrefetch(async () => {
     await Promise.all([refreshOverview(), refreshScenario()])

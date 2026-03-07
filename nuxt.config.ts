@@ -12,6 +12,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     openaiApiKey: process.env.NUXT_OPENAI_API_KEY ?? '',
     aiProviderMode: process.env.NUXT_AI_PROVIDER_MODE ?? 'simulated',
+    aiModel: process.env.NUXT_AI_MODEL ?? 'gpt-5-mini',
     db: {
       url: process.env.NUXT_DB_URL ?? 'file:./data/app.db',
       encryptionKey: process.env.NUXT_DB_ENCRYPTION_KEY ?? '',
@@ -32,7 +33,7 @@ export default defineNuxtConfig({
     ],
   },
   typescript: {
-    typeCheck: true,
+    typeCheck: 'build',
   },
   vite: {
     resolve: {

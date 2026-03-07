@@ -142,7 +142,7 @@ export interface DemoRunStep {
   stepType: string
   integrationMode: DemoIntegrationMode
   status: DemoStepStatus
-  systemKeys: string[]
+  systemKeys: readonly string[]
   outputLabel: string
 }
 
@@ -228,3 +228,29 @@ export interface DemoScenarioDetail {
   workflowEdges: DemoWorkflowEdge[]
   runtime: DemoRuntimePreview
 }
+
+export interface DemoRunStepEvent {
+  event: 'step'
+  step: DemoRunStep
+}
+
+export interface DemoRunAgentEvent {
+  event: 'agent'
+  agentName: string
+}
+
+export interface DemoRunDoneEvent {
+  event: 'done'
+  finalOutput: string
+}
+
+export interface DemoRunErrorEvent {
+  event: 'error'
+  message: string
+}
+
+export type DemoRunSSEEvent =
+  | DemoRunStepEvent
+  | DemoRunAgentEvent
+  | DemoRunDoneEvent
+  | DemoRunErrorEvent
