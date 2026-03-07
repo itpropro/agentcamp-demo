@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "semi": false,
+  "arrowParens": "always",
+  "experimentalSortImports": {},
+  "experimentalSortPackageJson": true,
+  "overrides": [
+    {
+      "files": [
+        "**/*.js",
+        "**/*.mjs",
+        "**/*.cjs",
+        "**/*.ts",
+        "**/*.mts",
+        "**/*.cts",
+        "**/*.jsx",
+        "**/*.tsx"
+      ],
+      "options": {
+        "experimentalTailwindcss": {
+          "stylesheet": "./app/assets/css/main.css"
+        }
+      }
+    }
+  ]
+}

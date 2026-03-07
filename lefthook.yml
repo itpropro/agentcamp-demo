@@ -1,0 +1,17 @@
+commit-msg:
+  commands:
+    commitlint:
+      run: bunx commitlint --edit {1}
+
+pre-commit:
+  commands:
+    format:
+      glob: '*.{js,ts,tsx,vue,json,md,yml,yaml}'
+      run: bunx oxfmt {staged_files}
+      stage_fixed: true
+    lint-ox:
+      glob: '*.{js,ts,tsx,vue}'
+      run: bunx oxlint -c oxlint.json --report-unused-disable-directives {staged_files}
+    lint-eslint:
+      glob: '*.vue'
+      run: bunx eslint --cache --cache-strategy content --cache-location node_modules/.cache/eslint/.eslintcache {staged_files}
